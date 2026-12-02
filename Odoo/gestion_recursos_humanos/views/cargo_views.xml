@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_rrhh_cargo_list" model="ir.ui.view">
+        <field name="name">rrhh.cargo.list</field>
+        <field name="model">rrhh.cargo</field>
+        <field name="arch" type="xml">
+            <list string="Cargos">
+                <field name="name"/>
+                <field name="salario_referencial"/>
+                <field name="activo" widget="boolean_toggle"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_rrhh_cargo_form" model="ir.ui.view">
+        <field name="name">rrhh.cargo.form</field>
+        <field name="model">rrhh.cargo</field>
+        <field name="arch" type="xml">
+            <form string="Cargo">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="salario_referencial"/>
+                            <field name="activo"/>
+                        </group>
+                        <group>
+                            <field name="descripcion"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Empleados">
+                            <field name="empleado_ids">
+                                <list>
+                                    <field name="cedula"/>
+                                    <field name="name"/>
+                                    <field name="departamento_id"/>
+                                    <field name="estado"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_rrhh_cargo" model="ir.actions.act_window">
+        <field name="name">Cargos</field>
+        <field name="res_model">rrhh.cargo</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <menuitem id="menu_rrhh_cargo" name="Cargos"
+              parent="menu_rrhh_root" action="action_rrhh_cargo"
+              sequence="20"/>
+</odoo>

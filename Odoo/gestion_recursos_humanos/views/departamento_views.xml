@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_rrhh_departamento_list" model="ir.ui.view">
+        <field name="name">rrhh.departamento.list</field>
+        <field name="model">rrhh.departamento</field>
+        <field name="arch" type="xml">
+            <list string="Departamentos">
+                <field name="name"/>
+                <field name="responsable_id"/>
+                <field name="activo" widget="boolean_toggle"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_rrhh_departamento_form" model="ir.ui.view">
+        <field name="name">rrhh.departamento.form</field>
+        <field name="model">rrhh.departamento</field>
+        <field name="arch" type="xml">
+            <form string="Departamento">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="responsable_id"/>
+                            <field name="activo"/>
+                        </group>
+                        <group>
+                            <field name="descripcion"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Empleados">
+                            <field name="empleado_ids">
+                                <list>
+                                    <field name="cedula"/>
+                                    <field name="nombres"/>
+                                    <field name="apellidos"/>
+                                    <field name="cargo_id"/>
+                                    <field name="estado"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_rrhh_departamento" model="ir.actions.act_window">
+        <field name="name">Departamentos</field>
+        <field name="res_model">rrhh.departamento</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <menuitem id="menu_rrhh_root" name="Recursos Humanos" sequence="10"/>
+    <menuitem id="menu_rrhh_departamento" name="Departamentos"
+              parent="menu_rrhh_root" action="action_rrhh_departamento"
+              sequence="10"/>
+</odoo>

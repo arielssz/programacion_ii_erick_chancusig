@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_rrhh_empleado_list" model="ir.ui.view">
+        <field name="name">rrhh.empleado.list</field>
+        <field name="model">rrhh.empleado</field>
+        <field name="arch" type="xml">
+            <list string="Empleados">
+                <field name="cedula"/>
+                <field name="nombres"/>
+                <field name="apellidos"/>
+                <field name="departamento_id"/>
+                <field name="cargo_id"/>
+                <field name="estado" widget="badge"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_rrhh_empleado_form" model="ir.ui.view">
+        <field name="name">rrhh.empleado.form</field>
+        <field name="model">rrhh.empleado</field>
+        <field name="arch" type="xml">
+            <form string="Empleado">
+                <sheet>
+                    <div class="oe_title">
+                        <h1><field name="name" readonly="1"/></h1>
+                    </div>
+                    <group>
+                        <group string="Información personal">
+                            <field name="cedula"/>
+                            <field name="nombres"/>
+                            <field name="apellidos"/>
+                            <field name="fecha_nacimiento"/>
+                        </group>
+                        <group string="Información laboral">
+                            <field name="departamento_id"/>
+                            <field name="cargo_id"/>
+                            <field name="fecha_contratacion"/>
+                            <field name="estado"/>
+                            <field name="activo"/>
+                        </group>
+                    </group>
+                    <group string="Contacto">
+                        <field name="email"/>
+                        <field name="telefono"/>
+                    </group>
+                    <notebook>
+                        <page string="Capacitaciones">
+                            <field name="capacitacion_ids" widget="many2many_tags"/>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_rrhh_empleado" model="ir.actions.act_window">
+        <field name="name">Empleados</field>
+        <field name="res_model">rrhh.empleado</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Registra el primer empleado para comenzar a gestionar Recursos Humanos.
+            </p>
+        </field>
+    </record>
+
+    <menuitem id="menu_rrhh_empleado" name="Empleados"
+              parent="menu_rrhh_root" action="action_rrhh_empleado"
+              sequence="40"/>
+</odoo>
