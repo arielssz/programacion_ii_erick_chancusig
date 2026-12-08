@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="equipo_prestamos_veterinario_view_list" model="ir.ui.view">
+        <field name="name">equipo.veterinario.view.list</field>
+        <field name="model">equipo.veterinario</field>
+        <field name="arch" type="xml">
+            <list string="Veterinarios">
+                <field name="name"/>
+                <field name="especialidad"/>
+                <field name="telefono"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="equipo_prestamos_veterinario_view_form" model="ir.ui.view">
+        <field name="name">equipo.veterinario.view.form</field>
+        <field name="model">equipo.veterinario</field>
+        <field name="arch" type="xml">
+            <form string="Veterinario">
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                        <field name="especialidad"/>
+                        <field name="telefono"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_equipo_prestamos_veterinario" model="ir.actions.act_window">
+        <field name="name">Veterinarios</field>
+        <field name="res_model">equipo.veterinario</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <menuitem id="menu_equipo_prestamos_veterinario"
+              name="Veterinarios"
+              parent="menu_equipo_prestamos_root"
+              action="action_equipo_prestamos_veterinario"
+              sequence="40"/>
+
+</odoo>

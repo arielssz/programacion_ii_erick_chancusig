@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="equipo_prestamos_prestamo_view_list" model="ir.ui.view">
+        <field name="name">equipo.prestamo.view.list</field>
+        <field name="model">equipo.prestamos.prestamo</field>
+        <field name="arch" type="xml">
+            <list string="Préstamos">
+                <field name="equipo_id"/>
+                <field name="solicitante_id"/>
+                <field name="fecha_prestamo"/>
+                <field name="fecha_devolucion_esperada"/>
+                <field name="estado"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="equipo_prestamos_prestamo_view_form" model="ir.ui.view">
+        <field name="name">equipo.prestamo.view.form</field>
+        <field name="model">equipo.prestamos.prestamo</field>
+        <field name="arch" type="xml">
+            <form string="Marca">
+                <sheet>
+                    <div class="oe_title">
+                        <label for="equipo_id"/>
+                        <h5>
+                            <field name="equipo_id"/>
+                        </h5>
+                         <label for="solicitante_id"/>
+                        <h5>
+                            <field name="solicitante_id"/>
+                        </h5>
+                    </div>
+                    <group>
+                        <field name="fecha_prestamo"/>
+                        <field name="fecha_devolucion_esperada"/>
+                        <field name="fecha_devolucion_real"/>
+                    </group>
+                    <group>
+                        <field name="estado"/>
+                        <field name="etiqueta_ids"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_equipo_prestamos_prestamo" model="ir.actions.act_window">
+        <field name="name">Prestamo</field>
+        <field name="res_model">equipo.prestamos.prestamo</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Crea tu primer prestamo para empezar a gestionar préstamos.
+            </p>
+        </field>
+    </record>
+
+    <menuitem id="menu_equipo_prestamos_prestamo"
+              name="Prestamo"
+              parent="menu_equipo_prestamos_root"
+              action="action_equipo_prestamos_prestamo"
+              sequence="10"/>
+</odoo>
